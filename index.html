@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>কাল থেকে পড়বো ইনশাআল্লাহ ক্লাব</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-yellow:#FFD54F;
+      --sky:#4FC3F7;
+      --mint:#A5D6A7;
+      --ink:#1F2937;
+      --white:#FFFFFF;
+      --pink:#FF6F91;
+      --purple:#9C27B0;
+      --card:#fffdf3;
+      --shadow:0 10px 24px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.06);
+      --radius:16px;
+    }
+
+    /* Reset-ish */
+    *,*::before,*::after{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:"Baloo Da 2","Comic Neue",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 800px at -10% -10%, rgba(79,195,247,.25), transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, rgba(165,214,167,.25), transparent 60%),
+        linear-gradient(180deg, #fff 0%, #fffbea 100%);
+      min-height:100dvh;
+    }
+    img{max-width:100%;display:block;}
+    a{color:inherit;text-decoration:none;}
+
+    /* Layout */
+    header.site-header{
+      position:sticky; top:0; z-index:100;
+      background:linear-gradient(90deg, var(--sky), var(--mint));
+      color:#083344;
+      box-shadow:var(--shadow);
+    }
+    .header-inner{
+      max-width:1000px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 16px;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:700;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:50%;
+      display:grid; place-items:center;
+      background: conic-gradient(from 210deg, var(--bg-yellow), var(--pink), var(--sky), var(--mint));
+      color:#0b1021;
+      font-weight:800;
+      box-shadow:0 6px 14px rgba(0,0,0,.12) inset, 0 2px 4px rgba(0,0,0,.1);
+      font-size:16px;
+    }
+    .brand-name{font-size:clamp(16px, 3.5vw, 22px); letter-spacing:.2px;}
+
+    main{max-width:1000px; margin:0 auto; padding:20px 16px 80px; display:grid; gap:20px;}
+    section{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px;}
+    .hero{
+      padding:22px;
+      background:linear-gradient(135deg, #fffbea, #e6fbff 55%, #f1fff2);
+      display:grid; gap:10px; text-align:center; position:relative; overflow:hidden;
+    }
+    .hero h1{
+      margin:0;
+      font-size:clamp(26px, 6.8vw, 44px);
+      line-height:1.1;
+    }
+    .hero p{margin:0; font-size:clamp(14px, 3.8vw, 18px); opacity:.9;}
+    .floaty{
+      position:absolute; inset:auto -40px -40px auto; width:180px; height:180px;
+      background:radial-gradient(circle at 30% 30%, var(--sky), transparent 60%),
+                 radial-gradient(circle at 70% 70%, var(--bg-yellow), transparent 60%),
+                 radial-gradient(circle at 20% 80%, var(--mint), transparent 50%);
+      opacity:.25; border-radius:50%;
+      animation: drift 12s ease-in-out infinite alternate;
+      pointer-events:none;
+    }
+    @keyframes drift{
+      from{transform:translate(0,0) rotate(0deg);}
+      to{transform:translate(-20px,-10px) rotate(15deg);}
+    }
+
+    /* Countdown + Dodge */
+    .timer-grid{
+      display:grid; gap:16px;
+      grid-template-columns:1fr;
+    }
+    .countdown{
+      display:grid; gap:8px; justify-items:center; text-align:center;
+    }
+    .countdown h3{margin:0; font-size:clamp(16px, 4vw, 20px);}
+    .time{
+      display:flex; gap:8px; align-items:stretch; justify-content:center;
+      flex-wrap:wrap;
+    }
+    .tbox{
+      min-width:82px; background:#fff; border-radius:12px; padding:10px;
+      border:2px dashed rgba(0,0,0,.06);
+      box-shadow:0 3px 10px rgba(0,0,0,.05) inset;
+    }
+    .tbox .num{font-size:clamp(22px, 8vw, 36px); font-weight:800;}
+    .tbox .lbl{font-size:12px; opacity:.7;}
+
+    .dodger{
+      background:#fff; border-radius:12px; padding:14px;
+      display:grid; gap:10px;
+    }
+    .arena{
+      position:relative; height:160px; border-radius:12px;
+      background:repeating-linear-gradient(45deg, #fffbea, #fffbea 12px, #f8fbff 12px, #f8fbff 24px);
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .run-btn{
+      position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      background:linear-gradient(135deg, var(--pink), #FF8FAB);
+      color:#1a0e21; border:none; padding:12px 16px; border-radius:999px;
+      font-weight:800; cursor:pointer; box-shadow:var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease, background .3s ease;
+      touch-action:none;
+    }
+    .run-btn:hover{transform:translate(-50%,-50%) scale(1.03);}
+    .run-btn:active{transform:translate(-50%,-50%) scale(.98);}
+    .run-btn.wiggle{animation:wiggle .35s ease-in-out;}
+    @keyframes wiggle{
+      0%,100%{transform:translate(var(--x,-50%), var(--y,-50%)) rotate(0deg);}
+      25%{transform:translate(calc(var(--x,-50%) + 2px), calc(var(--y,-50%) - 2px)) rotate(-2deg);}
+      75%{transform:translate(calc(var(--x,-50%) - 2px), calc(var(--y,-50%) + 2px)) rotate(2deg);}
+    }
+
+    /* Excuse generator */
+    .excuse{
+      display:grid; gap:10px; text-align:center;
+      background:linear-gradient(180deg, #f7fff9, #fff);
+    }
+    .excuse-box{
+      border:2px solid var(--mint); background:#fff; padding:16px; border-radius:12px;
+      cursor:pointer; transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .excuse-box:hover{transform:translateY(-2px); box-shadow:var(--shadow);}
+    .excuse-text{font-size:clamp(16px, 4.8vw, 20px); font-weight:700;}
+    .excuse-hint{font-size:12px; opacity:.7;}
+
+    /* Pledge board */
+    .pledge{
+      display:grid; gap:12px;
+    }
+    .pledge-form{
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .input{
+      flex:1 1 200px; min-width:0;
+      border:2px solid #e8ecf4; background:#fff; border-radius:12px; padding:10px 12px;
+      font-size:16px; outline:none; transition:border-color .2s ease, box-shadow .2s ease;
+    }
+    .input:focus{border-color:var(--sky); box-shadow:0 0 0 4px rgba(79,195,247,.15);}
+    .btn{
+      background:linear-gradient(135deg, var(--sky), #7ee0ff);
+      color:#063749; border:none; border-radius:12px; padding:10px 14px; font-weight:800; cursor:pointer;
+      box-shadow:var(--shadow); transition:transform .15s ease, box-shadow .2s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-2px);}
+    .btn:active{transform:translateY(0);}
+    .pledge-list{
+      display:grid; gap:10px; max-height:240px; overflow:auto; padding-right:4px;
+    }
+    .pledge-item{
+      background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:10px; padding:10px 12px;
+      display:flex; align-items:center; gap:8px;
+    }
+    .pledge-item .tag{
+      display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%;
+      background:linear-gradient(135deg, var(--bg-yellow), #ffe99a);
+      color:#3b2a00; font-weight:800; font-size:14px;
+      box-shadow:0 2px 6px rgba(0,0,0,.08);
+      flex:0 0 auto;
+    }
+    .pledge-item .text{font-size:15px;}
+
+    /* Leaderboard */
+    .board{
+      display:grid; gap:12px; align-items:center; text-align:center;
+      background:linear-gradient(135deg, #f0f9ff, #faffe7);
+    }
+    .total{
+      display:inline-grid; place-items:center; border-radius:16px; padding:14px 18px;
+      background:#fff; border:2px dashed rgba(0,0,0,.08); min-width:160px; margin-inline:auto;
+    }
+    .total .n{font-size:clamp(28px, 10vw, 48px); font-weight:900; color:#0b5d72;}
+    .total .l{font-size:12px; opacity:.7;}
+
+    /* Footer */
+    footer{
+      text-align:center; padding:28px 16px; color:#334155;
+      background:linear-gradient(90deg, #fffbea, #e6fbff);
+      border-top:1px solid rgba(0,0,0,.06);
+    }
+
+    /* Headings in sections */
+    h2{
+      margin:0 0 8px;
+      font-size:clamp(18px, 5vw, 24px);
+      display:flex; align-items:center; gap:8px;
+    }
+    .pill{
+      font-size:12px; padding:4px 8px; border-radius:12px;
+      background:#fff; border:1px solid rgba(0,0,0,.06);
+    }
+
+    /* Responsive tweaks */
+    @media (min-width:800px){
+      .timer-grid{grid-template-columns:1.2fr .8fr;}
+      main{gap:24px; padding:28px 16px 100px;}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">📚</div>
+        <div class="brand-name">কাল থেকে পড়বো ইনশাআল্লাহ ক্লাব</div>
+      </div>
+     
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="floaty" aria-hidden="true"></div>
+      <h1 id="hero-title">কাল থেকে পড়বো ইনশাআল্লাহ 😆</h1>
+      <p>আজকে প্ল্যান, কালকে অ্যাকশন — ঠিক তো?</p>
+    </section>
+
+    <!-- Countdown + Dodging Button -->
+    <section class="timer-grid" aria-label="Countdown and Fun Button">
+      <div class="countdown" aria-live="polite">
+        <h2>কাল পর্যন্ত আর কত?</h2>
+        <div class="time" id="timeBoxes">
+          <div class="tbox" aria-label="Hours left">
+            <div class="num" id="h">--</div>
+            <div class="lbl">ঘণ্টা</div>
+          </div>
+          <div class="tbox" aria-label="Minutes left">
+            <div class="num" id="m">--</div>
+            <div class="lbl">মিনিট</div>
+          </div>
+          <div class="tbox" aria-label="Seconds left">
+            <div class="num" id="s">--</div>
+            <div class="lbl">সেকেন্ড</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dodger">
+        <h2>আজই শুরু করি?</h2>
+        <div class="arena" id="arena">
+          <button class="run-btn" id="runBtn" type="button">আজই শুরু করি?</button>
+        </div>
+        <small style="opacity:.65; text-align:center;">Tip: বাটনে চাপ দিলেই পালায়! ধরতে পারলে তবে শুরু 😜</small>
+      </div>
+    </section>
+
+    <!-- Excuse Generator -->
+    <section class="excuse" aria-labelledby="ex-title">
+      <h2 id="ex-title">এক্সকিউজ জেনারেটর</h2>
+      <div class="excuse-box" id="excuseBox" role="button" tabindex="0" aria-describedby="ex-hint">
+        <div class="excuse-text" id="excuseText">একটা অজুহাত চাই? এখানে চাপ দিন 🤏</div>
+        <div class="excuse-hint" id="ex-hint">প্রতি ট্যাপে নতুন অজুহাত</div>
+      </div>
+    </section>
+
+    <!-- Pledge Board -->
+    <section class="pledge" aria-labelledby="pl-title">
+      <h2 id="pl-title">প্লেজ বোর্ড</h2>
+      <form class="pledge-form" id="pledgeForm" autocomplete="off">
+        <input class="input" id="nameInput" name="name" type="text" inputmode="text" maxlength="40"
+               placeholder="তোমার নাম লিখো..." aria-label="তোমার নাম লিখো" />
+        <button class="btn" type="submit">প্লেজ সাবমিট</button>
+      </form>
+      <div class="pledge-list" id="pledgeList" aria-live="polite"></div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="board" aria-labelledby="lb-title">
+      <h2 id="lb-title">লিডারবোর্ড</h2>
+      <div class="total" aria-label="Total pledges">
+        <div class="n" id="totalCount">0</div>
+        <div class="l">মোট প্লেজ</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 কাল থেকে পড়বো ইনশাআল্লাহ ক্লাব – কিন্তু আসলেই কাল?
+  </footer>
+
+  <script>
+    // Utilities
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const el = (tag, cls) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      return e;
+    };
+
+    // Countdown to tomorrow midnight
+    function getTomorrowMidnight(){
+      const now = new Date();
+      const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+      return t;
+    }
+    function updateCountdown(){
+      const now = new Date();
+      let target = window.__targetMidnight || getTomorrowMidnight();
+      if (now >= target){
+        target = getTomorrowMidnight();
+        window.__targetMidnight = target;
+      }
+      const diff = Math.max(0, target - now);
+      const sec = Math.floor(diff/1000)%60;
+      const min = Math.floor(diff/1000/60)%60;
+      const hr  = Math.floor(diff/1000/60/60);
+
+      $('#h').textContent = String(hr).padStart(2,'0');
+      $('#m').textContent = String(min).padStart(2,'0');
+      $('#s').textContent = String(sec).padStart(2,'0');
+    }
+    window.__targetMidnight = getTomorrowMidnight();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Dodging button logic (works for mouse and touch)
+    (function(){
+      const arena = $('#arena');
+      const btn = $('#runBtn');
+
+      function moveRandom(e){
+        e && e.preventDefault();
+
+        const aRect = arena.getBoundingClientRect();
+        const bRect = btn.getBoundingClientRect();
+
+        const maxX = aRect.width - bRect.width - 8;
+        const maxY = aRect.height - bRect.height - 8;
+
+        const randX = Math.max(4, Math.floor(Math.random()* (maxX)));
+        const randY = Math.max(4, Math.floor(Math.random()* (maxY)));
+
+        // Apply using left/top so we can animate hover states nicely
+        btn.style.left = randX + 'px';
+        btn.style.top  = randY + 'px';
+        btn.style.transform = 'translate(0,0)';
+        btn.style.setProperty('--x', randX + 'px');
+        btn.style.setProperty('--y', randY + 'px');
+        btn.classList.remove('wiggle');
+        // reflow to restart animation
+        void btn.offsetWidth;
+        btn.classList.add('wiggle');
+      }
+
+      // Initial random offset so it’s not dead-center always
+      setTimeout(() => moveRandom(new Event('init')), 500);
+
+      // Evade on click, mouseenter, and touchstart
+      btn.addEventListener('click', moveRandom);
+      btn.addEventListener('mouseenter', moveRandom);
+      btn.addEventListener('touchstart', moveRandom, {passive:false});
+
+      // Keep inside if window resizes
+      window.addEventListener('resize', () => {
+        // Recalculate with slight delay to allow layout settle
+        setTimeout(() => moveRandom(new Event('resize')), 120);
+      });
+    })();
+
+    // Excuse generator
+    (function(){
+      const excuses = [
+        "আজকে mood নাই",
+        "ক্লাস কাল থেকে শুরু",
+        "আজ exam er pore porbo",
+        "আজকে একটু rest দরকার",
+        "আবহাওয়া টা ঠিক নাই",
+        "আজকে just plan করলাম",
+        "নতুন খাতা কালকে কিনবো",
+        "মা ডাকলো — পরে বসি",
+        "Netflix শেষ করে then পড়বো",
+        "আজকে group study cancel 😅"
+      ];
+      const box = $('#excuseBox');
+      const text = $('#excuseText');
+
+      function showExcuse(){
+        const idx = Math.floor(Math.random()*excuses.length);
+        text.textContent = excuses[idx];
+        box.style.borderColor = (Math.random() > .5) ? 'var(--sky)' : 'var(--mint)';
+      }
+
+      box.addEventListener('click', showExcuse);
+      box.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showExcuse(); }
+      });
+    })();
+
+    // Pledge board with localStorage
+    (function(){
+      const KEY = 'ktpic_pledges_v1';
+      const form = $('#pledgeForm');
+      const input = $('#nameInput');
+      const list = $('#pledgeList');
+      const total = $('#totalCount');
+
+      function load(){
+        try{
+          const data = JSON.parse(localStorage.getItem(KEY) || '[]');
+          if (Array.isArray(data)) return data;
+          return [];
+        }catch{ return []; }
+      }
+      function save(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); }
+      function sanitizeName(name){
+        return name.replace(/\s+/g,' ').trim().slice(0,40);
+      }
+      function render(items){
+        list.innerHTML = '';
+        items.forEach((it, i) => {
+          const row = el('div','pledge-item');
+          const tag = el('div','tag'); tag.textContent = String(i+1);
+          const text = el('div','text');
+          const strong = el('strong'); strong.textContent = it.name;
+          text.append(strong, document.createTextNode(' pledged to study from tomorrow! 😂'));
+          row.append(tag, text);
+          list.append(row);
+        });
+        total.textContent = String(items.length);
+      }
+
+      let pledges = load();
+      render(pledges);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = input.value || '';
+        const name = sanitizeName(raw);
+        if(!name) {
+          input.focus();
+          return;
+        }
+        const newItem = { name, t: Date.now() };
+        pledges.unshift(newItem);
+        save(pledges);
+        render(pledges);
+        input.value = '';
+        input.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
